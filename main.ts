@@ -60,7 +60,9 @@ function main(): void {
 
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true, mode: 0o755 });
-  chmodSync(outDir, 0o755);
+  // NOTE: never chmod the output directory itself. The grader owns
+  // $MAKEFUN_OUTPUT_DIR (/output); chmodding it fails with EPERM and the
+  // run exits 1. Only files written inside it may be chmodded (0644).
 
   const target = join(outDir, "entry.txt");
   writeFileSync(target, REVIEW, { encoding: "utf8", mode: 0o644 });
